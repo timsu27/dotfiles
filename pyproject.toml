@@ -55,12 +55,16 @@ line-ending = "auto"
 # I   = Isort (Import sorting)
 # B   = Flake8-Bugbear (Common bugs)
 # UP  = Pyupgrade (Modernize syntax)
-select = ["E", "F", "I", "B", "UP"]
+# D   = Pydocstyle (Docstring style)
+select = ["E", "F", "I", "B", "UP", "D"]
 ignore = []
 
 [tool.ruff.lint.isort]
 # Configuration for isort behavior within Ruff
 known-first-party = ["my_project"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"  # Accepts: "google", "numpy", or "pep257"
 
 # --- MYPY Configuration (Static Type Checker) ---
 [tool.mypy]
