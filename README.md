@@ -8,6 +8,10 @@ Personal project starter kit. Pick the instructions, editor extensions, and tool
 .
 ├── .cursor-plugin/
 │   └── plugin.json
+├── .agents/plugins/marketplace.json
+├── .omp-plugin/marketplace.json
+├── plugin.json
+├── opencode.json
 ├── rules/
 │   ├── backend/
 │   ├── database/
@@ -44,9 +48,27 @@ cp -R .cursor-plugin rules skills "$plugin_dir/"
 
 Run **Developer: Reload Window** in Cursor. Check that `dotfiles` appears in **Customize**, then try `/options-analysis` in Agent chat. The plugin is not published to the Marketplace.
 
-## Use the skill without the Cursor plugin
+## Load the shared skill in Codex, OpenCode, or OMP
 
-Copy [skills/options-analysis/](skills/options-analysis/) into a skill directory supported by your editor. For per-project use, Cursor reads `.cursor/skills/` and Codex reads `.agents/skills/`. Copy the whole `options-analysis/` directory.
+The three tools share [`skills/options-analysis/`](skills/options-analysis/). Only the Cursor bundle includes the `.mdc` rules.
+
+- **Codex:** Open this repository in Codex and select **Dotfiles** in the Plugins Directory. The [repository marketplace](.agents/plugins/marketplace.json) points to the [portable plugin](plugin.json). To register it as a personal marketplace instead, run `codex plugin marketplace add "$PWD"` from this repository.
+- **OpenCode v2:** Start OpenCode from this repository root. [`opencode.json`](opencode.json) registers `./skills`; mention `@options-analysis` in chat. This is a skill source, not an executable OpenCode plugin.
+- **OMP:** From this repository root, run `omp plugin marketplace add "$PWD"` and `omp plugin install --scope project dotfiles@dotfiles`. Run `/reload-plugins` in an open session. The [OMP marketplace](.omp-plugin/marketplace.json) uses the same portable plugin as Codex.
+
+To use the skill without a marketplace, copy its whole directory into the target project's `.agents/skills/` for Codex or `.opencode/skills/` for OpenCode.
+
+## Personal plugin inventory
+
+These are references for restoring a setup, not dependencies of the starter kit. Install only the plugins you need from their own sources.
+
+| Tool | Personal or third-party entries | Managed or machine-specific entries |
+| --- | --- | --- |
+| Codex | `pstack@pstack-claude` | GitHub, document tools, visualization, and browser/computer tools come from OpenAI marketplaces. |
+| OpenCode | `@slkiser/opencode-quota` and `github:michael-denyer/pstack-claude#main` are configured under the legacy `plugin` key. The v2 plugin list found neither. | Use the v2 `plugins` array if you opt in, and check each plugin's v2 compatibility first. |
+| OMP | `pstack@pstack-claude` and `egm@egm` | `codex-local` provides GitHub, documents, spreadsheets, presentations, PDF, template creator, and visualization. Recreate its marketplace separately. |
+
+Do not copy installed plugin caches, accounts, tokens, or machine-specific marketplace paths into this repository.
 
 ## Start a Python project
 

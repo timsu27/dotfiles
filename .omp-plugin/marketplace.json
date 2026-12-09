@@ -1,0 +1,12 @@
+{
+  "name": "dotfiles",
+  "owner": {
+    "name": "Dotfiles"
+  },
+  "plugins": [
+    {
+      "name": "dotfiles",
+      "source": "./"
+    }
+  ]
+}
