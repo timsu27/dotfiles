@@ -1,11 +1,5 @@
 ---
-description:
-globs:
-alwaysApply: false
----
----
-description: This rule explains how to create and manage task lists to track project progress.
-globs: *
+description: Create or update a persistent project task list when asked to track progress in the repository.
 alwaysApply: false
 ---
 

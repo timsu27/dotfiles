@@ -1,11 +1,10 @@
 ---
-description:
-globs:
+description: Use when working with Supabase queries, Auth, RLS, Realtime, Storage, or Edge Functions.
 alwaysApply: false
 ---
 # Supabase Best Practices
 
-*This rule extends [fundamentals.mdc](mdc:.cursor/rules/database/fundamentals.mdc) with Supabase-specific features and patterns. Since Supabase is PostgreSQL-based, also see [postgresql.mdc](mdc:.cursor/rules/database/postgresql.mdc) for underlying PostgreSQL patterns.*
+Read [Database fundamentals](fundamentals.mdc) and [PostgreSQL](postgresql.mdc) for shared database guidance.
 
 ## Supabase Schema Design
 - **RLS (Row Level Security)**: Enable on all tables, define policies per user role
@@ -55,9 +54,9 @@ response = supabase.table('users').upsert({
 // Auth state management
 const { data: { user } } = await supabase.auth.getUser()
 
-// Protected route check
-const { data: { session } } = await supabase.auth.getSession()
-if (!session) throw new Error('Not authenticated')
+// On the server, verify the token before protecting a route.
+const { data, error } = await supabase.auth.getClaims()
+if (error || !data?.claims?.sub) throw new Error('Not authenticated')
 
 // Social OAuth
 await supabase.auth.signInWithOAuth({

@@ -1,6 +1,5 @@
 ---
-description:
-globs:
+description: Design or review API contracts, endpoints, error responses, and versioning.
 alwaysApply: false
 ---
 # API Design Essentials

@@ -1,0 +1,8 @@
+{
+  "name": "dotfiles",
+  "displayName": "Dotfiles",
+  "version": "0.1.0",
+  "description": "Project starter rules and an options analysis skill.",
+  "rules": "./rules/",
+  "skills": "./skills/"
+}

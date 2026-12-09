@@ -1,6 +1,6 @@
 ---
-description: Code Quality Guidelines
-globs: 
+description: Review changes for code quality, duplication, and maintainability.
+alwaysApply: false
 ---
 # Code Quality Guidelines
 

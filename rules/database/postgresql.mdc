@@ -1,17 +1,11 @@
 ---
-description:
-globs: **/*.sql
-alwaysApply: false
----
----
 description: PostgreSQL-specific patterns and advanced features. Extends database fundamentals with PostgreSQL-specific best practices.
-globs: **/*.sql
 alwaysApply: false
 ---
 
 # PostgreSQL Best Practices
 
-*This rule extends [fundamentals.mdc](mdc:.cursor/rules/database/fundamentals.mdc) with PostgreSQL-specific patterns.*
+Read [Database fundamentals](fundamentals.mdc) for shared SQL guidance.
 
 ## PostgreSQL-Specific Conventions
 

@@ -1,11 +1,5 @@
 ---
-description:
-globs:
-alwaysApply: false
----
----
-description: This rule defines how the AI agent should manage and utilize memory improve coding consistency.
-globs: *
+description: Record or retrieve durable workspace preferences when asked to maintain project memory.
 alwaysApply: false
 ---
 

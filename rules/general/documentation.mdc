@@ -1,3 +1,8 @@
+---
+description: Write or review project documentation, code comments, README files, and commit messages.
+alwaysApply: false
+---
+
 # Documentation Essentials
 
 Core documentation practices for maintainable code and projects.

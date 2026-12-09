@@ -1,6 +1,5 @@
 ---
-description:
-globs:
+description: Review authentication, authorization, input handling, secrets, and security logging.
 alwaysApply: false
 ---
 # Security Fundamentals

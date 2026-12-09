@@ -1,6 +1,5 @@
 ---
-description:
-globs:
+description: Design or review unit, integration, and end-to-end tests.
 alwaysApply: false
 ---
 # Testing Essentials

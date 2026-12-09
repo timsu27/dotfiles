@@ -1,6 +1,5 @@
 ---
-description:
-globs:
+description: Design or review Docker builds, CI/CD pipelines, environment configuration, and deployment checks.
 alwaysApply: false
 ---
 # Deployment Fundamentals

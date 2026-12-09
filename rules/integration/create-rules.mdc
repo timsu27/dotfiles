@@ -1,0 +1,40 @@
+---
+description: Create or update Cursor plugin rules or project-specific Cursor rules.
+alwaysApply: false
+---
+
+# Write Cursor rules
+
+Place reusable plugin rules under `rules/` in the plugin package. Place rules for a single workspace under `.cursor/rules/` in that workspace.
+
+Name each file in kebab case with the `.mdc` extension. Start the file with one YAML frontmatter block. Describe when Cursor should use the rule. Add `globs` only if matching files should activate it.
+
+For example:
+
+
+```
+---
+description: Short description of the rule's purpose
+globs: optional/path/pattern/**/*
+alwaysApply: false
+---
+# Rule Title
+
+Main content explaining the rule with markdown formatting.
+
+1. Step-by-step instructions
+2. Code examples
+3. Guidelines
+
+Example:
+```typescript
+// Good example
+function goodExample() {
+  // Implementation following guidelines
+}
+
+// Bad example
+function badExample() {
+  // Implementation not following guidelines
+}
+```

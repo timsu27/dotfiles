@@ -1,0 +1,13 @@
+---
+description: Apply Python formatting, typing, and error-handling conventions when editing Python code.
+globs: "**/*.py"
+alwaysApply: false
+---
+# Python style
+
+- Follow the project's `pyproject.toml` for formatting and linting. Group imports into standard library, third-party, and local imports.
+- Annotate public function parameters and return values. Use built-in generics such as `list[str]` and unions such as `str | None` when supported by the project's Python version.
+- Keep I/O at the boundary when it makes the core logic easier to test. Use `pathlib.Path` for filesystem paths and context managers for resources that need closing.
+- Catch the specific exceptions you can handle. Preserve the cause with `raise ... from ...` when translating an exception.
+- Follow the project's existing layout. Use root-level modules for small scripts and a package layout when installation or distribution is needed.
+- Use the dependency manager the project already declares. For a uv project, use `uv add` to change dependencies and `uv run` to execute project tools.

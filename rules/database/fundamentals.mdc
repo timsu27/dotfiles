@@ -1,13 +1,12 @@
 ---
-description:
-globs:
+description: Design relational schemas and review SQL, indexes, transactions, or migrations.
 alwaysApply: false
 ---
 # Database Fundamentals
 
 Universal principles for database design, optimization, and security across all database systems.
 
-*These fundamentals use ANSI SQL examples. See database-specific rules ([postgresql.mdc](mdc:.cursor/rules/database/postgresql.mdc), [mysql.mdc](mdc:.cursor/rules/database/mysql.mdc), [supabase.mdc](mdc:.cursor/rules/database/supabase.mdc)) for platform-specific syntax and features.*
+See [PostgreSQL](postgresql.mdc), [MySQL](mysql.mdc), and [Supabase](supabase.mdc) for database-specific guidance.
 
 ## Schema Design Principles
 
@@ -202,8 +201,8 @@ CREATE TABLE user_roles (
 
 These fundamentals apply to all database systems - adapt syntax and leverage specific features using the database-specific rules:
 
-- **PostgreSQL**: Advanced features, IDENTITY columns, RLS → [postgresql.mdc](mdc:.cursor/rules/database/postgresql.mdc)
-- **MySQL**: InnoDB optimizations, character sets → [mysql.mdc](mdc:.cursor/rules/database/mysql.mdc)
-- **Supabase**: Real-time, auth, RLS policies → [supabase.mdc](mdc:.cursor/rules/database/supabase.mdc)
+- **PostgreSQL**: Advanced features, IDENTITY columns, RLS → [postgresql.mdc](postgresql.mdc)
+- **MySQL**: InnoDB optimizations, character sets → [mysql.mdc](mysql.mdc)
+- **Supabase**: Real-time, auth, RLS policies → [supabase.mdc](supabase.mdc)
 
 Maintain these core principles while leveraging platform-specific capabilities.
