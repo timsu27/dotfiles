@@ -35,9 +35,9 @@ Treat a missing link as unverified. Record a violation only when original eviden
 
 ## Bound corrections
 
-Target three to five cumulative review rounds without lowering quality. Multiple reviewers on one submission count as one round. Preserve counts across splitting, design returns, and resumed sessions.
+Use a review or retry budget only where the project defines one. When tracking rounds, count multiple reviewers on one submission as one round. Do not reset the count after splitting the work, returning it to the planner, or changing sessions.
 
-At the fifth unresolved round, stop ordinary resubmission. Permit one final correction only with a diagnosed premise, different remedy, fixed counterexample, remaining budget, and stop condition. Otherwise preserve blocked claims and recovery conditions.
+Stop resubmitting if the revision repeats a disproven premise or adds no material change or evidence. Diagnose the premise and record what would let work resume. Try again only with a different remedy or new evidence that can change the verdict, a concrete recheck, and a stop condition within applicable authority and budget. Otherwise preserve the blocked claims and recovery conditions.
 
 Use the project's failure classification where defined. Treat incomplete calls, permission denials, ambiguous role responses, and integrity failures as separate reasons to pause the actions that depend on them. Preserve the planner's resume condition alongside those reasons. An unresolved design dispute involving a required actor blocks dependent checks.
 
