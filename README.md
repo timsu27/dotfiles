@@ -6,12 +6,18 @@ Personal project starter kit. Pick the instructions, editor extensions, and tool
 
 ```text
 .
-├── .cursor-plugin/
-│   └── plugin.json
-├── .agents/plugins/marketplace.json
-├── .omp-plugin/marketplace.json
-├── plugin.json
-├── opencode.json
+├── .agents/
+│   ├── plugins/
+│   │   └── plugins.toml
+│   └── skills/
+│       ├── discovery/
+│       ├── engineering-workflows/
+│       ├── finance/
+│       ├── learning/
+│       ├── matt-pocock/
+│       └── software-engineering/
+├── .omp/
+│   └── config.yml
 ├── rules/
 │   ├── backend/
 │   ├── database/
@@ -19,9 +25,6 @@ Personal project starter kit. Pick the instructions, editor extensions, and tool
 │   ├── general/
 │   ├── integration/
 │   └── python/
-├── skills/
-│   └── options-analysis/
-│       └── SKILL.md
 ├── AGENTS.md
 ├── README.md
 ├── .pre-commit-config.yaml
@@ -34,41 +37,40 @@ The tree shows reusable files. It omits local environments, generated files, and
 
 1. Copy [AGENTS.md](AGENTS.md) into the new repository if you use coding agents. Add the project's real setup and check commands once they exist.
 2. In the new repository's README, explain what the project does and how to install dependencies, run it, and verify changes. Use commands that work in that repository.
-3. Select the rules and skills that match the project. Use the Cursor plugin for the full bundle or install a skill separately.
+3. Copy only the rules and skills the project needs.
 
-## Load the Cursor plugin locally
+## Use the Cursor rules
 
-From this repository, copy the plugin files into [Cursor's local plugin directory](https://cursor.com/docs/plugins#test-plugins-locally):
+Copy the rules you need from [`rules/`](rules/) into the target project's `.cursor/rules/` directory. These are project rules, not a marketplace plugin.
 
-```sh
-plugin_dir="$HOME/.cursor/plugins/local/dotfiles"
-mkdir -p "$plugin_dir"
-cp -R .cursor-plugin rules skills "$plugin_dir/"
-```
+## Load the shared skills
 
-Run **Developer: Reload Window** in Cursor. Check that `dotfiles` appears in **Customize**, then try `/options-analysis` in Agent chat. The plugin is not published to the Marketplace.
+[`options-analysis`](.agents/skills/finance/options-analysis/) and the other standalone skills live under `.agents/skills/<domain>/<skill>/`. The domain is for organization. Invoke a skill by its name, without the domain prefix.
 
-## Load the shared skill in Codex, OpenCode, or OMP
+- **Codex and OpenCode v2:** Start the tool from this repository to discover its shared skills. Do not add a second OpenCode skill source for the same directory.
+- **OMP:** Start from the repository root. [`.omp/config.yml`](.omp/config.yml) lists the domain folders because automatic OMP discovery only scans one level below each skill source.
+- **Another project or your home directory:** Copy or symlink the individual skill directory under the destination's `.agents/skills/`, directly below it. Keep each skill's supporting files with its `SKILL.md`.
 
-The three tools share [`skills/options-analysis/`](skills/options-analysis/). Only the Cursor bundle includes the `.mdc` rules.
+## Personal agent inventory
 
-- **Codex:** Open this repository in Codex and select **Dotfiles** in the Plugins Directory. The [repository marketplace](.agents/plugins/marketplace.json) points to the [portable plugin](plugin.json). To register it as a personal marketplace instead, run `codex plugin marketplace add "$PWD"` from this repository.
-- **OpenCode v2:** Start OpenCode from this repository root. [`opencode.json`](opencode.json) registers `./skills`; mention `@options-analysis` in chat. This is a skill source, not an executable OpenCode plugin.
-- **OMP:** From this repository root, run `omp plugin marketplace add "$PWD"` and `omp plugin install --scope project dotfiles@dotfiles`. Run `/reload-plugins` in an open session. The [OMP marketplace](.omp-plugin/marketplace.json) uses the same portable plugin as Codex.
+This inventory records observed local files and configuration for restoring a setup. It is not an install list. A configured MCP server or plugin is not necessarily running.
 
-To use the skill without a marketplace, copy its whole directory into the target project's `.agents/skills/` for Codex or `.opencode/skills/` for OpenCode.
+### Standalone skills
 
-## Personal plugin inventory
+The [standalone skill collection](.agents/skills/) groups skills by purpose and keeps the Matt Pocock collection together. Categories do not grant permissions.
 
-These are references for restoring a setup, not dependencies of the starter kit. Install only the plugins you need from their own sources.
+| Directory | Skills |
+| --- | --- |
+| [`matt-pocock/`](.agents/skills/matt-pocock/) | From [Matt Pocock](https://github.com/mattpocock/skills): `ask-matt`, `code-review`, `codebase-design`, `domain-modeling`, `grill-me`, `grill-with-docs`, `grilling`, `implement`, `improve-codebase-architecture`, `setup-matt-pocock-skills`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `writing-for-agents`. The `tdd` name overlaps with pstack. |
+| [`software-engineering/`](.agents/skills/software-engineering/) | `api-design-principles`, `architecture-decision-records`, `architecture-patterns`, `hexagonal-architecture`, `code-review-excellence`, `coding-standards`, `error-handling-patterns`, `security-review`, `verification-loop`, `frontend-design`, `web-design-guidelines`, `webapp-testing`. |
+| [`engineering-workflows/`](.agents/skills/engineering-workflows/) | `planner-led-workflow` coordinates planning and implementation handoffs. `ub-mode` is a compact pstack-derived coding workflow with separate code quality tools. |
+| [`discovery/`](.agents/skills/discovery/) | [`find-skills`](https://skills.sh/vercel-labs/skills/find-skills) is Vercel Labs' skill for finding and installing skills through the Skills CLI. |
+| [`learning/`](.agents/skills/learning/) | `socratic-tutor` teaches through questions, drills, and spaced review. |
+| [`finance/`](.agents/skills/finance/) | `analyze-ticker-state`, `options-analysis`. Review data dependencies before deploying either skill elsewhere. |
 
-| Tool | Personal or third-party entries | Managed or machine-specific entries |
-| --- | --- | --- |
-| Codex | `pstack@pstack-claude` | GitHub, document tools, visualization, and browser/computer tools come from OpenAI marketplaces. |
-| OpenCode | `@slkiser/opencode-quota` and `github:michael-denyer/pstack-claude#main` are configured under the legacy `plugin` key. The v2 plugin list found neither. | Use the v2 `plugins` array if you opt in, and check each plugin's v2 compatibility first. |
-| OMP | `pstack@pstack-claude` and `egm@egm` | `codex-local` provides GitHub, documents, spreadsheets, presentations, PDF, template creator, and visualization. Recreate its marketplace separately. |
+Keep Codex system skills and marketplace-provided skills out of the standalone collection.
 
-Do not copy installed plugin caches, accounts, tokens, or machine-specific marketplace paths into this repository.
+OpenCode currently reads both `~/.agents/skills/` and `~/.codex/skills/`. Remove the Codex path only after each needed skill has a verified replacement. OMP and Codex CLI can read the shared directory. Verify symlink discovery and access to `references/` in Codex Desktop before relying on it. Do not import bundled plugin skills, audit snapshots, or skills inside dependency environments.
 
 ## Start a Python project
 

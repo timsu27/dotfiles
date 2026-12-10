@@ -15,14 +15,17 @@ repos:
         entry: uv run --locked ruff check --force-exclude
         language: system
         types_or: [python, pyi]
+        exclude: ^\.agents/skills/
       - id: ruff-format
         name: Ruff format check
         entry: uv run --locked ruff format --check --force-exclude
         language: system
         types_or: [python, pyi]
+        exclude: ^\.agents/skills/
       - id: mypy
         name: mypy
         entry: uv run --locked mypy
         language: system
         types_or: [python, pyi]
+        exclude: ^\.agents/skills/
         require_serial: true

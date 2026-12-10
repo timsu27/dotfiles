@@ -1,0 +1,63 @@
+[plugins.pstack]
+update = "native"
+[plugins.pstack.targets]
+codex = "pstack@pstack-claude"
+omp = "pstack@pstack-claude"
+opencode = "github:michael-denyer/pstack-claude#main"
+
+[plugins.opencode-quota]
+update = "native"
+[plugins.opencode-quota.targets]
+opencode = "@slkiser/opencode-quota"
+
+[plugins.egm]
+update = "native"
+[plugins.egm.targets]
+omp = "egm@egm"
+
+[plugins.github]
+[plugins.github.targets]
+codex = { id = "github@openai-curated", update = "native" }
+
+[plugins.documents.targets]
+codex = { id = "documents@openai-primary-runtime", update = "native" }
+
+[plugins.spreadsheets.targets]
+codex = { id = "spreadsheets@openai-primary-runtime", update = "native" }
+
+[plugins.presentations.targets]
+codex = { id = "presentations@openai-primary-runtime", update = "native" }
+
+[plugins.pdf.targets]
+codex = { id = "pdf@openai-primary-runtime", update = "native" }
+
+[plugins.template-creator.targets]
+codex = { id = "template-creator@openai-primary-runtime", update = "native" }
+
+[plugins.visualize.targets]
+codex = { id = "visualize@openai-bundled", update = "native" }
+
+[plugins.browser]
+update = "native"
+[plugins.browser.targets]
+codex = "browser@openai-bundled"
+
+[plugins.chrome]
+update = "native"
+[plugins.chrome.targets]
+codex = "chrome@openai-bundled"
+
+[plugins.codex-app-tools]
+update = "native"
+[plugins.codex-app-tools.targets]
+codex = "codex-app-tools@openai-bundled"
+
+[plugins.unified-computer-use]
+update = "native"
+[plugins.unified-computer-use.targets]
+codex = "unified-computer-use@openai-bundled"
+
+[plugins.codex-goal-team]
+update = "native"
+[plugins.codex-goal-team.targets]
+codex = { id = "codex-goal-team@goal-team-release-isolated", enabled = false }

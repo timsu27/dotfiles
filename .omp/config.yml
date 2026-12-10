@@ -1,0 +1,8 @@
+skills:
+  customDirectories:
+    - .agents/skills/discovery
+    - .agents/skills/engineering-workflows
+    - .agents/skills/finance
+    - .agents/skills/learning
+    - .agents/skills/matt-pocock
+    - .agents/skills/software-engineering

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ticker State Analysis"
+  short_description: "Run same-state risk analysis for one ticker"
+  default_prompt: "Use $analyze-ticker-state to analyze MU and explain whether it is a buy, watch, or avoid."
