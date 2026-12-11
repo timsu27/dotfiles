@@ -35,6 +35,10 @@ Treat a missing link as unverified. Record a violation only when original eviden
 
 ## Bound corrections
 
+When asked to advance the work, continue after a blocking `REVISE` if the finding can be resolved within the agreed scope and existing authorization. Send it to the responsible owner for correction, then return the revised artifact to the originating reviewer for recheck. Repeat within the same task until the required actors agree on the same version or a stop condition applies. For a review-only request, report the verdict without starting a correction.
+
+Pause only dependent work if a product decision or new authorization is needed. State what would let that work resume.
+
 Use a review or retry budget only where the project defines one. When tracking rounds, count multiple reviewers on one submission as one round. Do not reset the count after splitting the work, returning it to the planner, or changing sessions.
 
 Stop resubmitting if the revision repeats a disproven premise or adds no material change or evidence. Diagnose the premise and record what would let work resume. Try again only with a different remedy or new evidence that can change the verdict, a concrete recheck, and a stop condition within applicable authority and budget. Otherwise preserve the blocked claims and recovery conditions.
